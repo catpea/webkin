@@ -1,0 +1,32 @@
+{
+  "name": "webkin",
+  "description": "Web Components For Rapid User Interface Development",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "Revision.js",
+  "scripts": {
+    "demo": "http-server -c-1 -o .",
+    "test": "node --import 'data:text/javascript,import { register } from \"node:module\"; import { pathToFileURL } from \"node:url\"; register(pathToFileURL(\"./import-map-hooks.js\"));' --test",
+    "save": "git add .; git commit -m 'Updated Release'; npm version patch; npm publish; git push --follow-tags;"
+  },
+  "keywords": [
+    "rev",
+    "fp"
+  ],
+  "author": "@catpea",
+  "license": "GPL",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/catpea/webkin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/catpea/webkin/issues"
+  },
+  "homepage": "https://github.com/catpea/webkin#readme",
+  "dependencies": {
+    "heebiejeebies": "^1.0.4"
+  },
+  "localDependencies": {
+    "../heebiejeebies": "^1.0.4"
+  }
+}
