@@ -1,5 +1,0 @@
-{
-  "imports": {
-    "#signals": "./signals.js"
-  }
-}
