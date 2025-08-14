@@ -1,0 +1,191 @@
+// we must use the template alement as it only requires: shadow.appendChild(template.content.cloneNode(true));
+const template = document.createElement('template');
+template.innerHTML = html`
+  <style>
+
+  :host {
+      --offcanvas-z: 1100;
+      --offcanvas-bg: #666;
+      --offcanvas-transition: transform 0.35s cubic-bezier(.4,0,.2,1);
+      --offcanvas-width: 320px;
+
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--offcanvas-width);
+      max-width: 100vw;
+      height: 100%;
+      background: var(--offcanvas-bg);
+      box-shadow: 2px 0 24px 0 rgba(0,0,0,0.18);
+      z-index: var(--offcanvas-z);
+      transform: translateX(-100%);
+      transition: var(--offcanvas-transition);
+      display: block;
+      outline: none;
+      border: none;
+      will-change: transform;
+
+    }
+
+    :host([open]) {
+      transform: translateX(0);
+    }
+
+    ::slotted([slot="header"]) {
+      display: block;
+      padding: 1rem;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+    }
+
+    ::slotted([slot="footer"]) {
+      display: block;
+      padding: 1rem;
+      border-top: 1px solid #eee;
+      background: #fafbfc;
+    }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px);
+    }
+  </style>
+  <slot name="header"></slot>
+  <button part="dismiss" id="dismiss" class="visually-hidden" aria-label="Close" data-dismiss="offcanvas"></button>
+  <slot></slot>
+  <slot name="footer"></slot>
+`;
+
+
+
+export class OffcanvasPanel extends HTMLElement {
+  static observedAttributes = ["open"];
+
+  #previouslyFocusedPageElement;
+
+  constructor() {
+    super();
+    const shadow = this.attachShadow({ mode: "open" });
+    shadow.appendChild(template.content.cloneNode(true));
+    shadow.getElementById("dismiss").addEventListener("click", () => this.hide());
+  }
+
+  // 2. API: show/hide/toggle (Declarative and imperative)
+  show() {
+    if (this.open) return;
+    this.setAttribute("open", "");
+  }
+  hide() {
+    if (!this.open) return;
+    this.removeAttribute("open");
+  }
+  toggle(force) {
+    if (force == null) {
+      this.open ? this.hide() : this.show();
+    } else {
+      force ? this.show() : this.hide();
+    }
+  }
+
+  // 3. Attribute/property sync
+  get open() {
+    return this.hasAttribute("open");
+  }
+  set open(val) {
+    val ? this.setAttribute("open", "") : this.removeAttribute("open");
+  }
+
+  // Lifecycle
+  connectedCallback() {
+    this.setAttribute("tabindex", "-1");
+    this.setAttribute("role", "dialog");
+    this.setAttribute("aria-modal", "true");
+
+    // this.addEventListener("keydown", this.#onKeydown);
+    this.addEventListener("click", this.#onClick);
+    window.addEventListener("resize", this.#onResize);
+    document.addEventListener("click", this.#onDocumentToggle, true); // data-api
+  }
+
+  disconnectedCallback() {
+    // this.removeEventListener("keydown", this.#onKeydown);
+    this.removeEventListener("click", this.#onClick);
+    window.removeEventListener("resize", this.#onResize);
+    document.removeEventListener("click", this.#onDocumentToggle, true);
+  }
+
+  // 5. Attribute change
+  attributeChangedCallback(name, oldValue, newValue) {
+    if (name === "open") {
+      if (this.open) this.#onShow();
+      else this.#onHide();
+    }
+  }
+
+  #onShow() {
+
+    document.querySelectorAll("offcanvas-component[open]:not(:host)").forEach((el) => el.hide()); // Multi-instance safety: close others
+    this.dispatchEvent(new CustomEvent("show", { bubbles: true }));
+
+    // Scroll lock
+    document.body.style.overflow = "hidden";
+
+    // Save last active element
+    this.#previouslyFocusedPageElement = document.activeElement;
+
+    // ARIA
+    this.removeAttribute("aria-hidden");
+    this.focus({ preventScroll: true });
+
+    this.dispatchEvent(new CustomEvent("shown", { bubbles: true }));
+  }
+
+  // 7. Hide (with backdrop, events, scroll unlock, focus restore)
+  #onHide() {
+    this.dispatchEvent(new CustomEvent("hide", { bubbles: true }));
+
+    // Scroll unlock
+    document.body.style.overflow = "";
+
+    // Focus restore
+    if (this.#previouslyFocusedPageElement?.focus) this.#previouslyFocusedPageElement.focus();
+    this.#previouslyFocusedPageElement = null;
+
+    // ARIA
+    this.setAttribute("aria-hidden", "true");
+
+    this.dispatchEvent(new CustomEvent("hidden", { bubbles: true }));
+  }
+
+  // 9. Click handling (backdrop & dismiss triggers)
+  #onClick = (e) => {
+    // 10. Dismiss triggers
+    if (e.target.closest('[data-dismiss="offcanvas"]')) {
+      this.hide();
+      return;
+    }
+  };
+
+  // [data-offcanvas-toggle] (event delegation)
+  #onDocumentToggle = (e) => {
+
+    // The closest() method of the Element interface traverses the element and its parents (heading toward the document root) until it finds a node that matches the specified CSS selector.
+    const toggle = e.target.closest("[data-offcanvas-toggle]");
+
+    if (toggle) {
+      const target = toggle.getAttribute("data-offcanvas-target"); // offcanvas-target holds the selector
+      const offcanvas = document.querySelector(target);
+      offcanvas?.toggle();
+      e.preventDefault();
+    }
+  };
+
+  // Hide on resize if not fixed
+  #onResize = () => {
+    if (this.open && getComputedStyle(this).position !== "fixed") {
+      this.hide();
+    }
+  };
+
+}
+
+customElements.define("offcanvas-panel", OffcanvasPanel);
+function html(a,...b) { return (Array.from({ length: Math.max(a.length, b.length) }, (_, index) => [a[index], b[index]])).flat().join('') }  // For Code Highlighters (zed editor treats html`` as html and highlights the syntax)
