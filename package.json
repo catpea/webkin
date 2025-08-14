@@ -1,7 +1,7 @@
 {
   "name": "webkin",
   "description": "Web Components For Rapid User Interface Development",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
   "main": "Revision.js",
   "scripts": {
