@@ -8,9 +8,9 @@ To eliminate bloated web components that do more than they should.
 These components accept minimal configuration only and only through component properties.
 
 ```html
-<ui-offcanvas open id="sidebar">
+<offcanvas-panel open id="sidebar">
   <p>Content inside the offcanvas.</p>
-</ui-offcanvas>
+</offcanvas-panel>
 
 <!-- Toggle button -->
 <button data-offcanvas-toggle data-offcanvas-target="#sidebar">Toggle Sidebar</button>

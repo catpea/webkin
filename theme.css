@@ -1,0 +1,25 @@
+/*
+blueberries theme: https://unsplash.com/photos/selective-photography-of-blueberries-4IAp_N7xu-k
+*/
+:root {
+
+  --text-color: #bd97af;
+  --background-color: #162039;
+  --background-secondary-color: #101620;
+  --background-tertiary-color: #0e0c20;
+
+  --button-bg: #351833;
+  --button-text: #865581;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+  --text-color: #bd97af;
+  --background-color: #162039;
+  --background-secondary-color: #101620;
+  --background-tertiary-color: #0e0c20;
+
+  --button-bg: #351833;
+  --button-text: #865581;
+  }
+}

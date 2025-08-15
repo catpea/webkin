@@ -1,11 +1,10 @@
-// we must use the template alement as it only requires: shadow.appendChild(template.content.cloneNode(true));
+// we must use the template element as it only requires: shadow.appendChild(template.content.cloneNode(true));
 const template = document.createElement('template');
+// we use html`` as it enables syntax higlighiting in zed editor
 template.innerHTML = html`
   <style>
-
   :host {
       --offcanvas-z: 1100;
-      --offcanvas-bg: #666;
       --offcanvas-transition: transform 0.35s cubic-bezier(.4,0,.2,1);
       --offcanvas-width: 320px;
 
@@ -14,36 +13,35 @@ template.innerHTML = html`
       width: var(--offcanvas-width);
       max-width: 100vw;
       height: 100%;
-      background: var(--offcanvas-bg);
+      background: var(--background-secondary-color);
       box-shadow: 2px 0 24px 0 rgba(0,0,0,0.18);
       z-index: var(--offcanvas-z);
       transform: translateX(-100%);
       transition: var(--offcanvas-transition);
-      display: block;
       outline: none;
       border: none;
       will-change: transform;
 
-    }
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
 
+    }
     :host([open]) {
       transform: translateX(0);
     }
-
     ::slotted([slot="header"]) {
       display: block;
       padding: 1rem;
       font-weight: bold;
       border-bottom: 1px solid #eee;
     }
-
     ::slotted([slot="footer"]) {
       display: block;
       padding: 1rem;
       border-top: 1px solid #eee;
-      background: #fafbfc;
+      background: var(--background-tertiary-color)
     }
-
     .visually-hidden {
       position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px);
     }

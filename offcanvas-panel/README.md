@@ -1,20 +1,23 @@
-# `<offcanvas-component>`
-_A modern, accessible, and extensible sliding panel web component inspired by Bootstrap Offcanvas_
+# `<offcanvas-panel>`
+_A modern, accessible, and extensible sliding panel web component_
 
 ```html
-<offcanvas-component id="sidebar">
-  <div slot="header">
-    <span>Sidebar</span>
+
+<page-cover dismissive></page-cover>
+
+<offcanvas-panel id="sidebar" open esc focus scroll>
+  <div slot="header" style="display: flex;">
+    <span style="flex-grow: 1;">Sidebar</span>
     <button data-dismiss="offcanvas">×</button>
   </div>
   <p>Content inside the offcanvas.</p>
   <div slot="footer">
     <button data-dismiss="offcanvas">Close</button>
   </div>
-</offcanvas-component>
+</offcanvas-panel>
 
 <!-- Toggle button -->
-<button data-offcanvas-toggle data-offcanvas-target="#sidebar">Open Sidebar</button>
+<button data-control="#sidebar">Open Sidebar</button>
 ```
 ---
 

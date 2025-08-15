@@ -5,53 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Demo</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👾</text></svg>" />
-    <style>
 
-    :root {
-        --background-color: white;
-        --text-color: black;
-        --button-bg: #007bff;
-        --button-text: white;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        :root {
-            --background-color: black;
-            --text-color: white;
-            --button-bg: #0056b3;
-            --button-text: white;
-        }
-    }
-
-    /* https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion */
-    /* https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior */
-    @media (prefers-reduced-motion: no-preference) {
-      :root {
-        scroll-behavior: smooth;
-      }
-    }
-
-    body {
-        background-color: var(--background-color);
-        color: var(--text-color);
-    }
-
-    button {
-        background-color: var(--button-bg);
-        color: var(--button-text);
-    }
+    <link href="theme.css" rel="stylesheet">
+    <link href="reset.css" rel="stylesheet">
 
 
-    /* https://www.smashingmagazine.com/2015/11/using-system-ui-fonts-practical-guide/ */
-    body {
-
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell",
-        "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-
-    </style>
     <script type="importmap">
       {
         "imports": {
@@ -63,8 +21,7 @@
     </script>
 
     <script type="module">
-
-      import {OffcanvasPanel} from '#offcanvas-panel'; // installed, now you can use <webkin-offcanvas>
+      import { OffcanvasPanel } from "#offcanvas-panel"; // installed, now you can use <webkin-offcanvas>
 
       ///
 
@@ -76,25 +33,22 @@
       // const offcanvasSidebar = new OffcanvasSidebar();
       // offcanvasSidebar.fromObjectArray(objectArray);
       // document.body.append(offcanvasSidebar);
-
-
     </script>
   </head>
   <body>
-
-<button data-offcanvas-toggle data-offcanvas-target="#sidebar">Open</button>
+    <button data-offcanvas-toggle data-offcanvas-target="#sidebar">Open</button>
 
     <offcanvas-panel open id="sidebar">
 
-      <div slot="header">
-        <span>Sidebar</span>
-        <button data-dismiss="offcanvas">×</button>
+      <div slot="header" style="display: flex;">
+        <span style="flex-grow: 1">Sidebar</span>
+        <button style="border-radius: 50%; border: none; outline: none; width: 20px; height: 20px; display: flex; justify-content: center; align-items: normal;" data-dismiss="offcanvas">&times;</button>
       </div>
 
-      <p>Content inside the offcanvas.</p>
+      <div style="padding: 1rem; flex-grow: 1">Content inside the offcanvas.</div>
 
       <div slot="footer">
-        <button data-dismiss="offcanvas">Close</button>
+        <small>A footnote.</small>
       </div>
 
     </offcanvas-panel>
