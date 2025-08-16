@@ -6,14 +6,14 @@ template.innerHTML = html`
   :host {
       --offcanvas-z: 1100;
       --offcanvas-transition: transform 0.35s cubic-bezier(.4,0,.2,1);
-      --offcanvas-width: 320px;
+      --offcanvas-width: 25vw;
 
       position: fixed;
       inset: 0 auto 0 0;
       width: var(--offcanvas-width);
       max-width: 100vw;
       height: 100%;
-      background: var(--background-secondary-color);
+      background: var(--l2-bg);
       box-shadow: 2px 0 24px 0 rgba(0,0,0,0.18);
       z-index: var(--offcanvas-z);
       transform: translateX(-100%);
@@ -30,21 +30,30 @@ template.innerHTML = html`
     :host([open]) {
       transform: translateX(0);
     }
-    ::slotted([slot="header"]) {
-      display: block;
-      padding: 1rem;
-      font-weight: bold;
-      border-bottom: 1px solid #eee;
+
+    ::slotted(*:not([slot])) {
+      flex-grow: 1; /* Assign flex properties */
+      padding: var(--padding);
     }
+
+    ::slotted([slot="header"]) {
+      padding: var(--padding);
+      font-weight: bold;
+    }
+
+
+
+
     ::slotted([slot="footer"]) {
       display: block;
-      padding: 1rem;
-      border-top: 1px solid #eee;
+      padding: var(--padding);
       background: var(--background-tertiary-color)
     }
+
     .visually-hidden {
       position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px);
     }
+
   </style>
   <slot name="header"></slot>
   <button part="dismiss" id="dismiss" class="visually-hidden" aria-label="Close" data-dismiss="offcanvas"></button>
